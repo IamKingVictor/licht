@@ -111,7 +111,7 @@ export default function AdminCarousel() {
               <Field label="Second link text" value={edit.cta2_label} onChange={(e) => setEdit({ ...edit, cta2_label: e.target.value })} placeholder="Request a quote" />
               <Field label="Second link" value={edit.cta2_href} onChange={(e) => setEdit({ ...edit, cta2_href: e.target.value })} placeholder="/quote" />
             </div>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={edit.is_active} onChange={(e) => setEdit({ ...edit, is_active: e.target.checked })} className="accent-[#1f3b32]" /> Show this slide on the homepage</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={edit.is_active} onChange={(e) => setEdit({ ...edit, is_active: e.target.checked })} className="accent-[#2A1E16]" /> Show this slide on the homepage</label>
             <button onClick={save} disabled={saving || uploading} className="btn-dark">{saving ? 'Saving…' : 'Save slide'}</button>
           </div>
         )}

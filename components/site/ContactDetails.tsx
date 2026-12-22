@@ -14,10 +14,11 @@ export default function ContactDetails() {
     s.opening_hours && { icon: Clock, label: 'Hours', text: s.opening_hours },
   ].filter(Boolean) as { icon: typeof Mail; label: string; text: string; href?: string }[]
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="space-y-6">
       {rows.map((r) => (
-        <li key={r.label} className="flex items-start gap-4 py-4"><r.icon size={18} strokeWidth={1.4} className="mt-0.5 shrink-0 text-forest" />
-          <div><p className="text-[10px] uppercase tracking-[0.18em] text-faint">{r.label}</p>{r.href ? <a href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="text-sm hover:text-forest">{r.text}</a> : <p className="text-sm">{r.text}</p>}</div>
+        <li key={r.label} className="flex gap-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold-deep"><r.icon size={16} strokeWidth={1.3} /></span>
+          <div><span className="label">{r.label}</span>{r.href ? <a href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="break-all hover:text-gold-deep">{r.text}</a> : <span>{r.text}</span>}</div>
         </li>
       ))}
     </ul>

@@ -20,17 +20,20 @@ export default function Testimonials() {
   if (!reviews.length) return null
   const r = reviews[i % reviews.length]
   return (
-    <section className="border-t border-line bg-sand px-5 py-8 sm:py-16 lg:px-10" aria-label="Customer reviews" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="mx-auto max-w-[1360px] text-center">
-        <p className="mb-5 text-[10px] uppercase tracking-[0.2em] text-forest">What our customers say</p>
-        <div className="mb-5 flex justify-center"><Stars value={r.rating} /></div>
-        <blockquote key={r.id} className="mx-auto min-h-[6rem] max-w-2xl font-serif text-xl leading-relaxed animate-in fade-in sm:min-h-[7.5rem] sm:text-3xl">“{r.body}”</blockquote>
-        <p className="mt-5 text-[10px] uppercase tracking-[0.15em] text-[#7e7469]">— {r.label || r.name}</p>
+    <section className="border-t border-espresso/10 bg-champagne/50 py-24 lg:py-32" aria-label="Customer reviews" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="container-site max-w-4xl text-center">
+        <span className="eyebrow">Kind Words</span>
+        <div key={r.id} className="mt-8 animate-fadeIn">
+          <Stars value={r.rating} size={18} />
+          <blockquote className="mt-6 font-serif text-2xl italic leading-snug text-balance sm:text-4xl">“{r.body}”</blockquote>
+          <p className="mt-8 text-[11px] uppercase tracking-[0.32em]">{r.name}</p>
+          {r.label && <p className="mt-1 text-xs text-[#7a6754]">{r.label}</p>}
+        </div>
         {reviews.length > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <button aria-label="Previous review" onClick={() => setI((i - 1 + reviews.length) % reviews.length)} className="p-1 text-forest"><ChevronLeft size={18} /></button>
-            <div className="flex gap-2">{reviews.map((x, n) => <button key={x.id} aria-label={`Review ${n + 1}`} aria-current={n === i} onClick={() => setI(n)} className={`h-1.5 rounded-full transition-all ${n === i ? 'w-6 bg-gold' : 'w-1.5 bg-nude'}`} />)}</div>
-            <button aria-label="Next review" onClick={() => setI((i + 1) % reviews.length)} className="p-1 text-forest"><ChevronRight size={18} /></button>
+          <div className="mt-10 flex items-center justify-center gap-6">
+            <button aria-label="Previous review" onClick={() => setI((i - 1 + reviews.length) % reviews.length)} className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 hover:border-espresso"><ChevronLeft size={16} strokeWidth={1.3} /></button>
+            <div className="flex gap-2">{reviews.map((x, n) => <button key={x.id} aria-label={`Review ${n + 1}`} aria-current={n === i} onClick={() => setI(n)} className={`h-1.5 rounded-full transition-all ${n === i ? 'w-6 bg-gold-deep' : 'w-1.5 bg-espresso/25'}`} />)}</div>
+            <button aria-label="Next review" onClick={() => setI((i + 1) % reviews.length)} className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 hover:border-espresso"><ChevronRight size={16} strokeWidth={1.3} /></button>
           </div>
         )}
       </div>

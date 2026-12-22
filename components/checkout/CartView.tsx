@@ -35,7 +35,7 @@ export default function CartView() {
   if (!lines.length) {
     return (
       <div className="mx-auto max-w-[1360px] px-5 py-16 lg:px-10">
-        <EmptyState title="Your basket is empty" text="Discover beautifully presented souvenirs, personalised gifts and curated gift boxes." action={<div className="flex flex-wrap justify-center gap-3"><Link href="/shop" className="btn-dark">Start shopping <ArrowRight size={15} /></Link><Link href="/quote" className="btn-line">Request a quote</Link></div>} />
+        <EmptyState title="Your bag is waiting." text="Discover pieces made to hold a memory." action={<div className="flex flex-wrap justify-center gap-3"><Link href="/shop" className="btn-dark">Explore the collection</Link><Link href="/quote" className="btn-line">Request a quote</Link></div>} />
       </div>
     )
   }
@@ -43,11 +43,11 @@ export default function CartView() {
   return (
     <div className="mx-auto grid max-w-[1360px] gap-10 px-5 py-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14 lg:px-10 lg:py-14">
       <div>
-        <div className="mb-2 flex items-center justify-between border-b border-line pb-4">
+        <div className="mb-2 flex items-center justify-between border-b border-espresso/10 pb-4">
           <p className="text-xs text-muted">{itemCount} item{itemCount === 1 ? '' : 's'}</p>
-          <button onClick={() => { if (confirm('Remove everything from your basket?')) clear() }} className="text-[10px] uppercase tracking-[0.16em] text-muted">Clear basket</button>
+          <button onClick={() => { if (confirm('Remove everything from your basket?')) clear() }} className="text-[10px] uppercase tracking-[0.18em] text-[#7a6754] hover:text-espresso">Clear basket</button>
         </div>
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-espresso/10 border-b border-espresso/10">
           {rows.map(({ line, product }) => {
             const extras = personalisationText(product, line.personalisation)
             if (!product) {
@@ -61,11 +61,11 @@ export default function CartView() {
             const step = product.min_quantity > 10 ? 5 : 1
             const max = product.stock ?? 9999
             return (
-              <li key={line.key} className="grid grid-cols-[88px_1fr] gap-4 py-6 sm:grid-cols-[120px_1fr_auto] sm:gap-6">
-                <Link href={`/shop/${product.slug}`} className="relative aspect-[0.9] overflow-hidden bg-sand"><ProductImage src={product.images[0]} alt={product.name} sizes="120px" /></Link>
+              <li key={line.key} className="grid grid-cols-[96px_1fr] gap-5 py-6 sm:grid-cols-[120px_1fr_auto]">
+                <Link href={`/shop/${product.slug}`} className="relative aspect-[4/5] overflow-hidden bg-champagne"><ProductImage src={product.images[0]} alt={product.name} sizes="120px" /></Link>
                 <div className="min-w-0">
-                  <h3 className="font-serif text-xl leading-tight"><Link href={`/shop/${product.slug}`} className="hover:text-forest">{product.name}</Link></h3>
-                  <p className="mt-1 text-xs text-forest">{product.price_is_from ? 'From ' : ''}{fmt(product.price)} each</p>
+                  <h3 className="font-serif text-xl leading-tight"><Link href={`/shop/${product.slug}`} className="hover:text-gold-deep">{product.name}</Link></h3>
+                  <p className="mt-1 text-sm tabular-nums text-[#7a6754]">{product.price_is_from ? 'From ' : ''}{fmt(product.price)} each</p>
                   {extras.length > 0 && <dl className="mt-2 space-y-0.5 text-xs text-muted">{extras.map(([k, v]) => <div key={k} className="flex gap-2"><dt className="shrink-0 text-faint">{k}:</dt><dd className="break-words">{v}</dd></div>)}</dl>}
                   {line.quantity < product.min_quantity && <p className="err-text">Minimum order is {product.min_quantity}.</p>}
                   <div className="mt-4 flex items-center gap-5 sm:hidden">
@@ -87,26 +87,26 @@ export default function CartView() {
         <Link href="/shop" className="link-line mt-6">Continue shopping <ArrowRight size={14} /></Link>
       </div>
 
-      <aside className="h-fit border border-line bg-white/50 p-6 lg:sticky lg:top-28">
-        <h2 className="font-serif text-3xl">Order summary</h2>
+      <aside className="h-fit space-y-0 bg-champagne/50 p-6 sm:p-8 lg:sticky lg:top-36">
+        <h2 className="font-serif text-2xl">Summary</h2>
         {settings.free_delivery_threshold > 0 && (
           <div className="mt-5">
-            <p className="flex items-center gap-2 text-xs text-muted"><Truck size={14} className="text-forest" />{toFree > 0 ? <>Add <strong className="text-ink">{fmt(toFree)}</strong> for free delivery</> : 'You qualify for free delivery'}</p>
-            <div className="mt-2 h-1 bg-nude"><div className="h-1 bg-gold-soft transition-all" style={{ width: `${progress}%` }} /></div>
+            <p className="flex items-center gap-2 text-xs text-muted"><Truck size={14} className="text-gold-deep" />{toFree > 0 ? <>Add <strong className="text-ink">{fmt(toFree)}</strong> for free delivery</> : 'You qualify for free delivery'}</p>
+            <div className="mt-2 h-px bg-espresso/15"><div className="h-px bg-gold transition-all" style={{ width: `${progress}%` }} /></div>
           </div>
         )}
-        <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
-          <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{fmt(totals.subtotal)}</dd></div>
-          <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd>{totals.delivery_fee === 0 ? 'Free' : fmt(totals.delivery_fee)}</dd></div>
-          <div className="flex justify-between border-t border-line pt-4 font-serif text-2xl"><dt>Total</dt><dd>{fmt(totals.total)}</dd></div>
+        <dl className="mt-6 space-y-2.5 border-t border-espresso/10 pt-5 text-sm">
+          <div className="flex justify-between"><dt>Subtotal</dt><dd>{fmt(totals.subtotal)}</dd></div>
+          <div className="flex justify-between"><dt>Delivery</dt><dd>{totals.delivery_fee === 0 ? 'Free' : fmt(totals.delivery_fee)}</dd></div>
+          <div className="flex justify-between border-t border-espresso/10 pt-4 font-serif text-2xl"><dt>Total</dt><dd>{fmt(totals.total)}</dd></div>
         </dl>
-        <p className="mt-2 text-[11px] leading-5 text-faint">Delivery shown for standard delivery; collection is always free. Final amount is confirmed at checkout.</p>
-        <Link href="/checkout" className={`btn-dark mt-6 w-full ${valid.length !== rows.length ? 'pointer-events-none opacity-50' : ''}`} aria-disabled={valid.length !== rows.length}>Checkout securely <ArrowRight size={15} /></Link>
+        <p className="mt-3 text-xs text-[#7a6754]">Delivery shown for standard delivery; collection is always free. Final amount is confirmed at checkout.</p>
+        <Link href="/checkout" className={`btn-dark mt-6 w-full ${valid.length !== rows.length ? 'pointer-events-none opacity-50' : ''}`} aria-disabled={valid.length !== rows.length}>Proceed to checkout <ArrowRight size={15} /></Link>
         {itemCount >= settings.bulk_threshold && (
-          <div className="mt-6 border border-gold-soft/50 bg-sand p-4 text-xs leading-5">
+          <div className="mt-6 border border-dashed border-gold/60 bg-champagne/40 p-4 text-xs leading-5">
             <p className="font-medium">Ordering for a large event?</p>
             <p className="mt-1 text-muted">Request a tailored quote for bulk pricing, branding and custom packaging.</p>
-            <Link href="/quote?type=bulk" className="mt-2 inline-block border-b border-gold text-forest">Request a quote</Link>
+            <Link href="/quote?type=bulk" className="mt-2 inline-block border-b border-gold text-gold-deep">Request a quote</Link>
           </div>
         )}
       </aside>
@@ -116,7 +116,7 @@ export default function CartView() {
 
 function Qty({ value, onChange, step }: { value: number; onChange: (n: number) => void; step: number }) {
   return (
-    <div className="flex items-center border border-line bg-white/60" role="group" aria-label="Quantity">
+    <div className="flex items-center border border-espresso/20 bg-linen/60" role="group" aria-label="Quantity">
       <button aria-label="Decrease quantity" onClick={() => onChange(value - step)} className="p-2.5"><Minus size={13} /></button>
       <span className="w-10 text-center text-sm" aria-live="polite">{value}</span>
       <button aria-label="Increase quantity" onClick={() => onChange(value + step)} className="p-2.5"><Plus size={13} /></button>

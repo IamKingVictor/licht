@@ -1,26 +1,33 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowRight } from 'lucide-react'
-import { PageHero } from '@/components/ui/bits'
+import { PageHero, SectionHead } from '@/components/ui/bits'
+import { Reveal } from '@/components/ui/site'
 import GiftBoxGrid from '@/components/shop/GiftBoxGrid'
+import { GIFT_BOXES } from '@/lib/content'
+import { GIFT_BOX_IMAGES } from '@/lib/siteImages'
+import Link from 'next/link'
 
 export const metadata: Metadata = { title: 'Gift boxes', description: 'Curated luxury gift boxes — the Signature, Celebration, Wedding, Corporate and Luxury boxes.' }
 
 export default function GiftBoxesPage() {
   return (
     <>
-      <PageHero eyebrow="The art of gifting" title="Gift boxes," em="beautifully curated" text="Our curated gift boxes bring together beautiful products in elegant packaging — ready to give the moment they arrive." crumbs={[{ label: 'Gift boxes' }]}>
-        <Link href="/shop?category=gift-boxes" className="btn-dark">Shop gift boxes <ArrowRight size={15} /></Link>
-        <Link href="/quote?type=custom-box" className="link-line">Design a custom box</Link>
+      <PageHero eyebrow="Curated Gift Boxes" title="Composed, wrapped, ready to give." text="Each box is assembled by hand, tissue-wrapped and finished with ribbon and a handwritten card.">
+        <Link href="/quote?type=custom-box" className="btn-dark">Design a custom box</Link>
       </PageHero>
-      <section className="mx-auto max-w-[1360px] px-5 py-16 lg:px-10 lg:py-20"><GiftBoxGrid /></section>
-      <section className="bg-forest text-cream">
-        <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 py-16 md:grid-cols-2 lg:px-10">
-          <div className="relative aspect-[1.2] overflow-hidden"><Image src="/images/occasions/corporate.jpg" alt="A gift box opened to show a candle and satin ribbon" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /></div>
-          <div><p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-champagne">Premium presentation</p><h2 className="font-serif text-4xl leading-tight sm:text-5xl">Presentation is <em className="text-champagne">part of the gift.</em></h2>
-            <p className="mt-5 text-sm leading-7 text-[#cfd6d1]">Need 20, 50 or 500 boxes for an event? We can colour-match ribbons, add your logo and write every card.</p>
-            <Link href="/quote?type=custom-box" className="mt-8 inline-flex items-center gap-3 border-b-2 border-gold pb-1.5 text-[11px] font-semibold uppercase tracking-[0.09em]">Request custom gift boxes <ArrowRight size={14} /></Link></div>
+      <section className="container-site grid gap-6 py-20 sm:grid-cols-2 lg:grid-cols-5">
+        {GIFT_BOXES.map((b, i) => (
+          <Reveal key={b.title} delay={i * 70}>
+            <div className="relative aspect-[3/4] overflow-hidden bg-champagne"><Image src={GIFT_BOX_IMAGES[b.title]} alt={b.title} fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover" /></div>
+            <h2 className="mt-4 font-serif text-2xl">{b.title}</h2>
+            <p className="mt-1 text-sm text-[#7a6754]">{b.text}</p>
+          </Reveal>
+        ))}
+      </section>
+      <section className="border-t border-espresso/10 py-20">
+        <div className="container-site">
+          <SectionHead eyebrow="Shop gift boxes" title="Available" em="now" center />
+          <GiftBoxGrid />
         </div>
       </section>
     </>

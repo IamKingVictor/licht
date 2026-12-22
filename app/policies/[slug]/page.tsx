@@ -19,8 +19,8 @@ export default async function PolicyPage({ params }: Props) {
     <>
       <PageHero eyebrow="Information" title={policy.title} text={policy.intro} crumbs={[{ label: policy.title }]} />
       <article className="mx-auto max-w-[760px] space-y-9 px-5 py-14 lg:py-20">
-        {policy.sections.map((s) => (<section key={s.h}><h2 className="font-serif text-2xl">{s.h}</h2><p className="mt-2 text-[15px] leading-7 text-muted">{s.p}</p></section>))}
-        <p className="border-t border-line pt-6 text-xs text-faint">Last updated October 2026. Please have this policy reviewed against your own business practices before launch.</p>
+        {policy.sections.map((s) => (<section key={s.h}><h2 className="font-serif text-3xl">{s.h}</h2><p className="mt-2 lede">{s.p}</p></section>))}
+        <p className="border-t border-espresso/10 pt-6 text-xs text-[#7a6754]">Last updated October 2026. Please have this policy reviewed against your own business practices before launch.</p>
       </article>
     </>
   )

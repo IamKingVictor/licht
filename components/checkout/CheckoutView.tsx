@@ -109,7 +109,7 @@ export default function CheckoutView() {
           <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Delivery method">
             {([['delivery', 'Delivery', settings.delivery_note ? 'To your home or event venue' : 'To your door', <Truck key="t" size={18} />], ['collection', 'Collection', 'Free — collect from us by appointment', <Store key="s" size={18} />]] as const).map(([v, label, text, icon]) => (
               <label key={v} className={`flex cursor-pointer items-start gap-3 border p-4 ${method === v ? 'border-gold bg-white' : 'border-line bg-white/40'}`}>
-                <input type="radio" name="delivery_method" value={v} checked={method === v} onChange={() => setMethod(v)} className="mt-1 accent-[#1f3b32]" />
+                <input type="radio" name="delivery_method" value={v} checked={method === v} onChange={() => setMethod(v)} className="mt-1 accent-[#2A1E16]" />
                 <span className="text-forest">{icon}</span>
                 <span><span className="block text-sm font-medium">{label}</span><span className="block text-xs text-muted">{text}</span></span>
               </label>
@@ -137,7 +137,7 @@ export default function CheckoutView() {
           <div className="space-y-3" role="radiogroup" aria-label="Payment method">
             {payOptions.filter((o) => !o.hidden).map((o) => (
               <label key={o.value} className={`flex cursor-pointer items-start gap-3 border p-4 ${payment === o.value ? 'border-gold bg-white' : 'border-line bg-white/40'}`}>
-                <input type="radio" name="payment" value={o.value} checked={payment === o.value} onChange={() => setPayment(o.value)} className="mt-1 accent-[#1f3b32]" />
+                <input type="radio" name="payment" value={o.value} checked={payment === o.value} onChange={() => setPayment(o.value)} className="mt-1 accent-[#2A1E16]" />
                 <span className="text-forest">{o.icon}</span>
                 <span><span className="block text-sm font-medium">{o.label}</span><span className="block text-xs leading-5 text-muted">{o.text}</span></span>
               </label>
@@ -147,7 +147,7 @@ export default function CheckoutView() {
 
         <div data-error={errors.agree ? true : undefined}>
           <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-muted">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[#1f3b32]" />
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[#2A1E16]" />
             <span>I have read and accept the <Link href="/policies/terms" target="_blank" className="border-b border-gold text-ink">terms &amp; conditions</Link>, <Link href="/policies/returns" target="_blank" className="border-b border-gold text-ink">returns policy</Link> and <Link href="/policies/privacy" target="_blank" className="border-b border-gold text-ink">privacy policy</Link>, and I have checked my personalisation details.</span>
           </label>
           {errors.agree && <p className="err-text">{errors.agree}</p>}

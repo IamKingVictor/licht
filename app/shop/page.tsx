@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Shop', description: 'Shop home appli
 export default function ShopPage() {
   return (
     <>
-      <PageHero eyebrow="The collection" title="Shop" em="all gifts" text="Home appliances, phone and tech accessories, and giftable lifestyle pieces, ready to order." crumbs={[{ label: 'Shop' }]} />
+      <PageHero eyebrow="The collection" title="The" em="Collection" text="Home appliances, phone and tech accessories, and giftable lifestyle pieces, ready to order." crumbs={[{ label: 'Shop' }]} />
       <section className="mx-auto max-w-[1360px] px-5 py-12 sm:py-16 lg:px-10">
         <Suspense fallback={null}><ShopView /></Suspense>
       </section>

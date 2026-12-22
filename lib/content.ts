@@ -1,43 +1,44 @@
 export const OCCASIONS = [
-  { id: 'weddings', image: '/images/occasions/weddings.jpg', title: 'Weddings', text: 'Elegant wedding souvenirs and guest gifts.', category: 'wedding-souvenirs' },
-  { id: 'birthdays', image: '/images/occasions/birthdays.jpg', title: 'Birthdays', text: 'Personalised gifts for children, teenagers and adults.', category: 'birthday-gifts' },
-  { id: 'anniversaries', image: '/images/occasions/anniversaries.jpg', title: 'Anniversaries', text: 'Beautiful keepsakes for couples and loved ones.', category: 'personalised-gifts' },
-  { id: 'baby-showers', image: '/images/occasions/baby-showers.jpg', title: 'Baby showers', text: 'Thoughtful gifts and souvenirs for celebrating new beginnings.', category: 'personalised-gifts' },
-  { id: 'christenings', image: '/images/occasions/christenings.jpg', title: 'Christenings & religious celebrations', text: 'Elegant keepsakes for meaningful occasions.', category: 'personalised-gifts' },
-  { id: 'graduations', image: '/images/occasions/graduations.jpg', title: 'Graduations', text: 'Celebrate achievements with memorable gifts.', category: 'birthday-gifts' },
-  { id: 'corporate', image: '/images/occasions/corporate.jpg', title: 'Corporate events', text: 'Professional gifts for conferences, launches, celebrations and client appreciation.', category: 'corporate-gifts' },
-  { id: 'special', image: '/images/occasions/special.jpg', title: 'Special events', text: 'We also cater for parties, celebrations and special occasions.', category: '' },
+  { id: 'weddings', image: '/images/site/wedding-souvenirs.jpg', title: 'Weddings', text: 'Elegant wedding souvenirs and guest gifts.', category: 'wedding-souvenirs' },
+  { id: 'birthdays', image: '/images/site/birthday-gifts.jpg', title: 'Birthdays', text: 'Personalised gifts for children, teenagers and adults.', category: 'birthday-gifts' },
+  { id: 'anniversaries', image: '/images/site/occasion-anniversaries.jpg', title: 'Anniversaries', text: 'Beautiful keepsakes for couples and loved ones.', category: 'personalised-gifts' },
+  { id: 'baby-showers', image: '/images/site/occasion-baby-showers.jpg', title: 'Baby Showers', text: 'Thoughtful gifts and souvenirs for celebrating new beginnings.', category: 'personalised-gifts' },
+  { id: 'christenings', image: '/images/site/pressed-bloom-keepsake-frame.jpg', title: 'Christenings & Religious Celebrations', text: 'Elegant keepsakes for meaningful occasions.', category: 'personalised-gifts' },
+  { id: 'graduations', image: '/images/site/linen-notebook-pen-set.jpg', title: 'Graduations', text: 'Celebrate achievements with memorable gifts.', category: 'birthday-gifts' },
+  { id: 'corporate', image: '/images/site/occasion-corporate-events.jpg', title: 'Corporate Events', text: 'Professional gifts for conferences, launches, celebrations and client appreciation.', category: 'corporate-gifts' },
+  { id: 'special', image: '/images/site/occasion-celebrations.jpg', title: 'Special Celebrations', text: 'We also cater for parties, celebrations and special occasions.', category: '' },
 ]
 
 export const USPS = [
-  { title: 'Beautifully curated', text: 'We carefully select and create products that are both beautiful and meaningful.' },
-  { title: 'Personalised', text: 'Add names, dates, messages and special details to make your gift unique.' },
-  { title: 'Premium presentation', text: 'We believe presentation is part of the gift.' },
-  { title: 'Made for memories', text: 'Our products are designed to be remembered long after the celebration.' },
-  { title: 'Professional service', text: 'From individual orders to large event requirements, a smooth and professional experience.' },
+  { title: 'Beautifully Curated', text: 'Every piece is selected for craft, material and quiet elegance.' },
+  { title: 'Personalised', text: 'Names, dates, initials and messages, finished by hand.' },
+  { title: 'Premium Presentation', text: 'Keepsake boxes, tissue and ribbon — ready to give.' },
+  { title: 'Made for Memories', text: 'Designed to be kept long after the moment has passed.' },
+  { title: 'Professional Service', text: 'A dedicated studio contact from first idea to delivery.' },
 ]
 
 export const STEPS = [
-  { n: '01', title: 'Choose', text: 'Browse our collections and select your preferred product.' },
-  { n: '02', title: 'Personalise', text: 'Add names, dates, logos or special messages where available.' },
-  { n: '03', title: 'Confirm', text: 'Review your order and approve the details.' },
-  { n: '04', title: 'Receive', text: 'Your beautifully packaged order is prepared and delivered to you.' },
+  { n: '01', title: 'Choose', text: 'Browse and select your preferred product.' },
+  { n: '02', title: 'Personalise', text: 'Add names, dates, logos, or messages.' },
+  { n: '03', title: 'Confirm', text: 'Review and approve the order details.' },
+  { n: '04', title: 'Receive', text: 'Get your beautifully packaged order delivered.' },
 ]
 
-export const PERSONALISE_OPTIONS = ['Names', 'Dates', 'Initials', 'Messages', 'Logos', 'Event details', 'Special designs']
+export const PERSONALISE_OPTIONS = ['Names', 'Dates', 'Initials', 'Messages', 'Logos', 'Event details', 'Custom designs']
 export const CORPORATE_FOR = ['Companies', 'Organisations', 'Conferences', 'Seminars', 'Staff appreciation', 'Client gifts', 'Business partners', 'Corporate celebrations', 'Promotional events', 'Corporate orders']
 export const BULK_HELP = ['Product selection', 'Personalisation', 'Branding', 'Packaging', 'Bulk orders', 'Event souvenirs', 'Corporate gifts', 'Custom gift boxes']
 
 export const FAQS = [
-  { q: 'Do you offer personalised souvenirs?', a: 'Yes. Selected products can be personalised with names, dates, messages, logos and event details.' },
-  { q: 'Do you accept bulk orders?', a: 'Yes. We welcome bulk orders for weddings, corporate events, parties and other occasions.' },
-  { q: 'Can I order custom souvenirs?', a: 'Yes. Customers can contact us with their requirements for custom orders.' },
-  { q: 'How far in advance should I order?', a: 'For personalised and bulk orders, we recommend ordering as early as possible, particularly for large events. Each product page shows its usual preparation time.' },
-  { q: 'Do you deliver?', a: 'Yes. Delivery options are shown at checkout, or confirmed with you for bulk and custom orders. You can also choose to collect your order.' },
-  { q: 'Do you offer corporate gifting?', a: 'Yes. We offer corporate gifting and bulk gifting solutions, including branding and custom packaging.' },
-  { q: 'Can I request a quote?', a: 'Yes. Customers can submit a quote request through our Quotes & Bookings page and we will reply with a tailored quotation.' },
-  { q: 'How do I pay?', a: 'At checkout choose bank transfer, a secure card payment link sent by email, or pay on collection. Your order is prepared once payment is confirmed.' },
-  { q: 'Can I track my order?', a: 'Yes. Use your order number and email address on the Track order page at any time.' },
+  { cat: "Personalisation", q: "What can be personalised?", a: "Most pieces can carry names, initials, dates or a short message. Selected products also accept logos and event details. Only the options a product supports are shown on its page." },
+  { cat: "Personalisation", q: "Will I see a proof before production?", a: "For logo and custom-design orders we email a digital proof for approval before anything is made." },
+  { cat: "Bulk orders", q: "Do you offer bulk or event pricing?", a: "Yes. For orders of 20 or more pieces, request a quote and we will prepare tiered pricing for your quantity." },
+  { cat: "Custom orders", q: "Can you create something completely bespoke?", a: "We love bespoke commissions. Share your idea through the custom gift enquiry form and our studio will advise on materials, timing and cost." },
+  { cat: "Ordering timelines", q: "How far in advance should I order?", a: "Allow 3–10 working days for personalised items and 3–6 weeks for large event orders. Lead times are listed on each product." },
+  { cat: "Delivery", q: "How is my order delivered?", a: "Orders are packed in protective outer cartons and sent with tracked delivery where a courier is used. Delivery or collection options are offered at checkout." },
+  { cat: "Corporate gifting", q: "Can you deliver to multiple recipients?", a: "Yes — corporate orders can be shipped to a single office or to individual recipients from a spreadsheet you provide." },
+  { cat: "Quote requests", q: "How quickly will I receive a quote?", a: "We reply to every enquiry within two working days." },
+  { cat: "Payments", q: "Which payment methods do you accept?", a: "At checkout choose bank transfer, a secure card payment link sent by email, or pay on collection. Your order is prepared once payment is confirmed." },
+  { cat: "Returns and refunds", q: "Can I return a personalised item?", a: "Personalised items are made for you and cannot be returned unless they arrive damaged or faulty. Non-personalised items may be returned within 14 days in original condition." },
 ]
 
 export const POLICIES: Record<string, { title: string; intro: string; sections: { h: string; p: string }[] }> = {
@@ -83,4 +84,27 @@ export const POLICIES: Record<string, { title: string; intro: string; sections: 
       { h: 'Cookies and storage', p: 'We use local storage to remember your basket and wishlist, and optional analytics to understand how the site is used.' },
     ],
   },
+}
+
+export const VALUES = [
+  ['Intention', 'Every piece is chosen for the moment it will hold, not to fill a shelf.'],
+  ['Craft', 'We work with makers who care about material, finish and longevity.'],
+  ['Presentation', 'The unwrapping is part of the gift. We treat it that way.'],
+] as const
+
+export const GIFT_BOXES = [
+  { title: 'The Signature Box', text: 'Our house collection of small treasures.' },
+  { title: 'The Celebration Box', text: 'Joyful pieces for birthdays and milestones.' },
+  { title: 'The Wedding Box', text: 'For the couple, the party and the guests.' },
+  { title: 'The Corporate Box', text: 'Polished gifting for clients and teams.' },
+  { title: 'The Luxury Box', text: 'Our most indulgent, fully personalised.' },
+] as const
+
+export const CORPORATE_POINTS = ['Logo embossing & foil stamping', 'Curated gift boxes in your brand palette', 'Delivery to one office or many recipients', 'Invoicing and dedicated account support']
+export const BULK_TIERS = ['20', '50', '100', '500+']
+export const COPY = {
+  about: { heading: "More Than a Gift. It's a Memory.", body: 'LICHT Signature Souvenirs was founded on a simple belief: the most meaningful gifts are the ones that hold a moment. We curate, personalise and present every piece with the care of a keepsake — so an ordinary gift becomes something that is kept, remembered and treasured.' },
+  personalised: { heading: 'Make It Personal.', body: 'Every piece can carry the details that make it yours — finished by hand in our studio.' },
+  corporate: { heading: 'Corporate Gifting, With a Signature Touch.', body: 'From welcome kits to client appreciation and milestone celebrations, we design branded gifts that feel personal — with logo personalisation, multi-address delivery and a dedicated studio contact.' },
+  bulk: { heading: 'Planning an Event? Let Us Help.', body: 'Weddings, conferences, launches and celebrations — we produce beautifully consistent souvenirs at scale, with tiered pricing and a single point of contact.' },
 }

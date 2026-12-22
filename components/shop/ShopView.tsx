@@ -77,13 +77,13 @@ export default function ShopView({ fixedCategory, hideFilters = false }: { fixed
           <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Categories">
             {[{ slug: '', name: 'All' }, ...categories].map((c) => {
               const on = category === c.slug
-              return <button key={c.slug} role="tab" aria-selected={on} onClick={() => set({ category: c.slug })} className={`shrink-0 rounded-full border px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-all hover:-translate-y-0.5 ${on ? 'border-transparent bg-forest text-white shadow-md' : 'border-line bg-white/70 hover:border-forest hover:text-forest'}`}>{c.name}</button>
+              return <button key={c.slug} role="tab" aria-selected={on} onClick={() => set({ category: c.slug })} className={`shrink-0 border px-5 py-2.5 font-serif text-lg transition-colors ${on ? 'border-espresso bg-espresso italic text-ivory' : 'border-espresso/15 hover:border-espresso'}`}>{c.name}</button>
             })}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex min-w-[200px] flex-1 items-center gap-2 border border-line bg-white/60 px-4 py-3 focus-within:border-gold">
-              <Search size={15} className="text-forest" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" placeholder="Search products" className="w-full bg-transparent text-sm outline-none placeholder:text-faint" />
+            <div className="flex min-w-[200px] flex-1 items-center gap-2 border border-espresso/20 bg-linen/60 px-4 py-3 focus-within:border-gold-deep">
+              <Search size={15} className="text-gold-deep" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" placeholder="Search products" className="w-full bg-transparent text-sm outline-none placeholder:text-[#7a6754]/70" />
               {q && <button aria-label="Clear search" onClick={() => setQ('')}><X size={14} /></button>}
             </div>
             <button onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters} className="btn-line btn-sm"><SlidersHorizontal size={14} /> Filters{active ? ` (${active})` : ''}</button>
@@ -93,24 +93,24 @@ export default function ShopView({ fixedCategory, hideFilters = false }: { fixed
             </select>
           </div>
           {showFilters && (
-            <div className="grid gap-5 border border-line bg-white/50 p-5 sm:grid-cols-3">
+            <div className="grid gap-5 border border-espresso/10 bg-linen/50 p-5 sm:grid-cols-3">
               <Select label="Price" value={price} onChange={(e) => set({ price: e.target.value })} options={PRICES} />
-              <label className="flex cursor-pointer items-center gap-3 self-end py-3 text-sm"><input type="checkbox" checked={personalised} onChange={(e) => set({ personalised: e.target.checked ? '1' : '' })} className="h-4 w-4 accent-[#1f3b32]" /> Personalisable only</label>
-              <label className="flex cursor-pointer items-center gap-3 self-end py-3 text-sm"><input type="checkbox" checked={bestsellers} onChange={(e) => set({ filter: e.target.checked ? 'bestsellers' : '' })} className="h-4 w-4 accent-[#1f3b32]" /> Bestsellers only</label>
+              <label className="flex cursor-pointer items-center gap-3 self-end py-3 text-sm"><input type="checkbox" checked={personalised} onChange={(e) => set({ personalised: e.target.checked ? '1' : '' })} className="h-4 w-4 accent-[#2A1E16]" /> Personalisable only</label>
+              <label className="flex cursor-pointer items-center gap-3 self-end py-3 text-sm"><input type="checkbox" checked={bestsellers} onChange={(e) => set({ filter: e.target.checked ? 'bestsellers' : '' })} className="h-4 w-4 accent-[#2A1E16]" /> Bestsellers only</label>
             </div>
           )}
-          <p className="text-xs text-muted" aria-live="polite">{ready ? `${list.length} product${list.length === 1 ? '' : 's'}` : 'Loading…'}{active > 0 && <button onClick={reset} className="ml-4 border-b border-gold text-forest">Clear all</button>}</p>
+          <p className="text-xs text-muted" aria-live="polite">{ready ? `${list.length} product${list.length === 1 ? '' : 's'}` : 'Loading…'}{active > 0 && <button onClick={reset} className="ml-4 underline underline-offset-4">Clear all</button>}</p>
         </div>
       )}
 
       {error && !products.length ? (
         <EmptyState title="We couldn’t load the collection" text={error} action={<button onClick={reload} className="btn-dark">Try again</button>} />
       ) : !ready ? (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-square" />)}</div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/5]" />)}</div>
       ) : list.length === 0 ? (
         <EmptyState title="Nothing matches yet" text="Try removing a filter or searching for something else — or tell us what you are looking for and we will create it." action={<div className="flex flex-wrap justify-center gap-3"><button onClick={reset} className="btn-line">Clear filters</button><Link href="/quote?type=custom" className="btn-dark">Request a custom order</Link></div>} />
       ) : (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4">{list.map((p, i) => <ProductCard key={p.slug} product={p} priority={i < 4} />)}</div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">{list.map((p, i) => <ProductCard key={p.slug} product={p} priority={i < 4} />)}</div>
       )}
     </div>
   )

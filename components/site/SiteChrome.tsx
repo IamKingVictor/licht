@@ -12,7 +12,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main id="main" className="min-h-[60vh] bg-cream text-[#241f1b]">{children}</main>
+      <main id="main" className="min-h-[60vh] bg-ivory text-espresso">{children}</main>
       <Footer />
       <WhatsAppButton />
     </>

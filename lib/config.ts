@@ -16,11 +16,9 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || ''
 
 export const NAV_LINKS = [
   { href: '/shop', label: 'Shop' },
-  { href: '/about', label: 'About us' },
-  { href: '/events', label: 'Events & occasions' },
-  { href: '/personalised-gifts', label: 'Personalised gifts' },
-  { href: '/corporate-gifts', label: 'Corporate gifts' },
-  { href: '/gift-boxes', label: 'Gift boxes' },
+  { href: '/about', label: 'About Us' },
+  { href: '/events', label: 'Events & Occasions' },
+  { href: '/contact', label: 'Contact Us' },
 ]
 
 export const ENQUIRY_TYPES = [

@@ -28,7 +28,7 @@ export default function NewsletterForm({ dark = false }: { dark?: boolean }) {
     <form onSubmit={submit} noValidate className="relative">
       <Honeypot />
       <div className={`flex border-b pb-2 ${error ? 'border-[#e58b73]' : 'border-gold'}`}>
-        <input name="email" type="email" autoComplete="email" aria-label="Email address" placeholder="Your email address" className={`w-full bg-transparent text-xs outline-none ${dark ? 'text-cream placeholder:text-[#aab5ae]' : 'placeholder:text-faint'}`} />
+        <input name="email" type="email" autoComplete="email" aria-label="Email address" placeholder="Your email address" className={`w-full bg-transparent text-xs outline-none ${dark ? 'text-cream placeholder:text-[#B9A98D]' : 'placeholder:text-faint'}`} />
         <button aria-label="Subscribe" disabled={state === 'sending'} className={dark ? 'text-champagne' : 'text-forest'}>{state === 'sending' ? <Spinner /> : <Plus size={16} />}</button>
       </div>
       {error && <p role="alert" className={dark ? 'mt-1.5 text-xs text-[#f2b8a8]' : 'err-text'}>{error}</p>}

@@ -1,10 +1,10 @@
 'use client'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useStore } from '@/lib/store'
 import { seedSlides } from '@/lib/seed'
-import { ProductImage } from '@/components/shop/ProductCard'
 
 /** Time each slide stays on screen. */
 export const SLIDE_MS = 5000
@@ -72,72 +72,83 @@ export default function HeroCarousel() {
       onPointerLeave={() => setHover(false)}
       onFocus={(e) => setKbFocus(e.target.matches(':focus-visible'))}
       onBlur={() => setKbFocus(false)}
-      className="relative border-b border-line bg-cream"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      style={{ touchAction: 'pan-y' }}
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink-deep text-ivory"
     >
       <h1 className="sr-only">LICHT SIGNATURE SOUVENIRS — premium souvenirs, personalised gifts and curated gift boxes</h1>
 
-      <div className="mx-auto max-w-[1360px] px-5 pb-3 pt-5 sm:px-8 md:px-10 md:pt-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ touchAction: 'pan-y' }}>
-        {!ready && slides.length === 0 ? (
-          <div className="grid items-center gap-6 md:grid-cols-2 md:gap-10" aria-hidden>
-            <div className="h-56 animate-pulse rounded-2xl bg-sand md:h-72" />
-            <div className="aspect-[16/9] animate-pulse rounded-2xl bg-sand md:aspect-auto md:h-[clamp(320px,62vh,480px)]" />
-          </div>
-        ) : (
-          <div className="grid" aria-live={playing ? 'off' : 'polite'}>
+      {/* full-bleed photographs, cross-fading */}
+      {list.map((s, i) => (
+        <div key={s.id} aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ${i === current ? 'opacity-100' : 'opacity-0'}`}>
+          {s.image_url && <Image src={s.image_url} alt="" fill priority={i === 0} sizes="100vw" className="object-cover opacity-75" />}
+        </div>
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-b from-ink-deep/60 via-ink-deep/30 to-ink-deep/75" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_52%,rgba(21,17,14,0.72)_0%,rgba(21,17,14,0.45)_55%,rgba(21,17,14,0)_100%)]" />
+      {/* hairline geometry */}
+      <div className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex" aria-hidden="true">
+        <div className="relative aspect-square h-[78vh] max-h-[760px] rounded-full border border-ivory/25">
+          <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-ivory/15" />
+          <span className="absolute left-[-14vw] right-[-14vw] top-1/2 h-px bg-ivory/15" />
+          {['left-1/2 -top-[3px] -translate-x-1/2', 'left-1/2 -bottom-[3px] -translate-x-1/2', '-left-[3px] top-1/2 -translate-y-1/2', '-right-[3px] top-1/2 -translate-y-1/2'].map((pos) => (
+            <span key={pos} className={`absolute h-1.5 w-1.5 rounded-full bg-ivory/80 ${pos}`} />
+          ))}
+        </div>
+      </div>
+
+      {!ready && slides.length === 0 ? (
+        <div className="relative z-10 h-40 w-full max-w-xl animate-pulse bg-ivory/10" aria-hidden />
+      ) : (
+        <div className="container-site relative z-10 grid pb-20 pt-40 lg:pt-44" aria-live={playing ? 'off' : 'polite'}>
+          {list.map((s, i) => {
+            const active = i === current
+            return (
+              <article
+                key={s.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}`}
+                aria-hidden={!active}
+                inert={!active}
+                className={`col-start-1 row-start-1 flex flex-col items-center text-center transition-all duration-1000 ease-silk ${active ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+              >
+                {s.eyebrow && <span className="text-[10.5px] font-medium uppercase tracking-[0.32em] text-champagne [text-shadow:0_1px_12px_rgba(0,0,0,.6)]">{s.eyebrow}</span>}
+                <h2 className="hero-title mt-6 max-w-4xl text-balance font-serif text-[2.7rem] uppercase leading-[1.02] tracking-[0.02em] [text-shadow:0_2px_30px_rgba(0,0,0,.55)] sm:text-6xl lg:text-[5.4rem]">
+                  <span className="block">{s.title}</span>
+                  {s.title_em && <em className="block normal-case !text-champagne">{s.title_em}</em>}
+                </h2>
+                {s.body && <p className="mt-7 max-w-xl text-[15px] leading-[1.8] text-ivory [text-shadow:0_1px_14px_rgba(0,0,0,.7)] sm:text-base">{s.body}</p>}
+                {(s.cta_label || s.cta2_label) && (
+                  <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+                    {s.cta_label && s.cta_href && <Link href={s.cta_href} className="btn-light">{s.cta_label}</Link>}
+                    {s.cta2_label && s.cta2_href && <Link href={s.cta2_href} className="btn-outline-light bg-ink-deep/35 backdrop-blur-sm">{s.cta2_label}</Link>}
+                  </div>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      )}
+
+      {count > 1 && (
+        <div className="absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-3">
+          <button aria-label="Previous slide" onClick={() => go(current - 1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/40 text-ivory transition hover:bg-ivory hover:text-espresso"><ChevronLeft size={16} /></button>
+          <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
             {list.map((s, i) => {
-              const active = i === current
+              const on = i === current
               return (
-                <article
-                  key={s.id}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${count}`}
-                  aria-hidden={!active}
-                  inert={!active}
-                  className={`col-start-1 row-start-1 grid items-center gap-5 transition-all duration-700 ease-out md:grid-cols-2 md:gap-10 ${active ? 'z-10 translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}
-                >
-                  {/* text sits directly on the ivory background (first on phones so the headline is on the first screen) */}
-                  <div className="order-1 max-w-xl">
-                    {s.eyebrow && <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest"><span className="h-px w-8 bg-gold" />{s.eyebrow}</p>}
-                    <h2 className="hero-title font-serif text-[34px] leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[54px]">
-                      {s.title}
-                      {s.title_em && <><br /><em className="text-forest">{s.title_em}</em></>}
-                    </h2>
-                    {s.body && <p className="mt-3 max-w-md text-[15px] leading-7 text-muted sm:mt-4">{s.body}</p>}
-                    {(s.cta_label || s.cta2_label) && (
-                      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-6">
-                        {s.cta_label && s.cta_href && <Link href={s.cta_href} className="btn-dark">{s.cta_label} <ArrowRight size={15} /></Link>}
-                        {s.cta2_label && s.cta2_href && <Link href={s.cta2_href} className="link-line">{s.cta2_label}</Link>}
-                      </div>
-                    )}
-                  </div>
-                  <div className="relative order-2 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-sand shadow-[0_20px_44px_-28px_rgba(42,42,42,0.55)] md:aspect-auto md:h-[clamp(320px,62vh,480px)]">
-                    <ProductImage src={s.image_url} alt={s.title} priority={i === 0} sizes="(max-width: 768px) 100vw, 50vw" />
-                  </div>
-                </article>
+                <button key={s.id} role="tab" aria-selected={on} aria-label={`Go to slide ${i + 1}`} onClick={() => go(i)} className={`relative h-1.5 overflow-hidden rounded-full bg-ivory/30 transition-all duration-300 ${on ? 'w-10' : 'w-1.5 hover:bg-ivory/60'}`}>
+                  {on && <span key={`${current}-${playing}`} className={`absolute inset-y-0 left-0 rounded-full bg-ivory ${playing ? 'hero-fill' : 'w-full'}`} style={playing ? { animationDuration: `${SLIDE_MS}ms` } : undefined} />}
+                </button>
               )
             })}
           </div>
-        )}
-
-        {count > 1 && (
-          <div className="mt-4 flex items-center justify-center gap-3 pb-1 md:mt-5">
-            <button aria-label="Previous slide" onClick={() => go(current - 1)} className="rounded-full border border-line bg-white/80 p-2.5 transition-all hover:-translate-y-0.5 hover:border-forest hover:text-forest"><ChevronLeft size={16} /></button>
-            <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
-              {list.map((s, i) => {
-                const active = i === current
-                return (
-                  <button key={s.id} role="tab" aria-selected={active} aria-label={`Go to slide ${i + 1}`} onClick={() => go(i)} className={`relative h-2.5 overflow-hidden rounded-full bg-ink/15 transition-all duration-300 ${active ? 'w-10' : 'w-2.5 hover:bg-forest/50'}`}>
-                    {active && <span key={`${current}-${playing}`} className={`absolute inset-y-0 left-0 rounded-full bg-forest ${playing ? 'hero-fill' : 'w-full'}`} style={playing ? { animationDuration: `${SLIDE_MS}ms` } : undefined} />}
-                  </button>
-                )
-              })}
-            </div>
-            <button aria-label="Next slide" onClick={() => go(current + 1)} className="rounded-full border border-line bg-white/80 p-2.5 transition-all hover:-translate-y-0.5 hover:border-forest hover:text-forest"><ChevronRight size={16} /></button>
-            <button aria-label={userPaused || reduced ? 'Play slideshow' : 'Pause slideshow'} onClick={() => { setUserPaused((p) => !p); setReduced(false) }} className="ml-1 rounded-full border border-line bg-white/80 p-2.5 transition-all hover:-translate-y-0.5 hover:border-forest hover:text-forest">{userPaused || reduced ? <Play size={14} /> : <Pause size={14} />}</button>
-          </div>
-        )}
-      </div>
+          <button aria-label="Next slide" onClick={() => go(current + 1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/40 text-ivory transition hover:bg-ivory hover:text-espresso"><ChevronRight size={16} /></button>
+          <button aria-label={userPaused || reduced ? 'Play slideshow' : 'Pause slideshow'} onClick={() => { setUserPaused((p) => !p); setReduced(false) }} className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/40 text-ivory transition hover:bg-ivory hover:text-espresso">{userPaused || reduced ? <Play size={14} /> : <Pause size={14} />}</button>
+        </div>
+      )}
     </section>
   )
 }

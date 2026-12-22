@@ -78,7 +78,7 @@ export default function AdminProducts() {
             <TextArea label="Description" rows={3} value={cat.description} onChange={(e) => setCat({ ...cat, description: e.target.value })} />
             <Field label="Image URL" value={cat.image_url ?? ''} onChange={(e) => setCat({ ...cat, image_url: e.target.value || null })} hint="Path or full URL; upload images via a product and copy its URL" />
             <Field label="Sort order" type="number" value={cat.sort_order} onChange={(e) => setCat({ ...cat, sort_order: Number(e.target.value) })} />
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={cat.is_active} onChange={(e) => setCat({ ...cat, is_active: e.target.checked })} className="accent-[#1f3b32]" /> Visible</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={cat.is_active} onChange={(e) => setCat({ ...cat, is_active: e.target.checked })} className="accent-[#2A1E16]" /> Visible</label>
             <button onClick={saveCategory} className="btn-dark">Save category</button>
           </div>
         )}
